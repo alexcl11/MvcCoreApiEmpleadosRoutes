@@ -1,0 +1,44 @@
+﻿@model List<Empleado>
+@{
+    List<string> oficios = (List<string>)ViewData["OFICIOS"];
+}
+<h1>Empleados</h1>
+<hr />
+<form method="post">
+    <label>Oficio</label>
+    <select name="oficio" class="form-select">
+        @foreach (string oficio in oficios)
+        {
+            <option>@oficio</option>
+        }
+    </select>
+    <button class="btn btn-primary">
+        Buscar
+    </button>
+</form>
+<hr />
+@if (Model != null)
+{
+    <table class="table table-bordered">
+        <thead>
+            <th>ID Empleado</th>
+            <th>Apellido</th>
+            <th>Oficio</th>
+            <th>Salario</th>
+            <th>ID Departamento</th>
+        </thead>
+        <tbody>
+            @foreach(Empleado emp in Model)
+            {
+                <tr>
+                    <td>@emp.IdEmpleado</td>
+                    <td>@emp.Apellido</td>
+                    <td>@emp.Oficio</td>
+                    <td>@emp.Salario €</td>
+                    <td>@emp.IdDepartamento</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
